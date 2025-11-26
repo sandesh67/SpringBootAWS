@@ -2,8 +2,18 @@ package com.amazon.ec2.demo.springbootec2.service;
 
 import com.amazon.ec2.demo.springbootec2.User;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Repository;
 
-@Service
-public interface UserRespository extends JpaRepository<User, Integer> {
+import java.util.Optional;
+
+@Repository
+public interface UserRespository extends JpaRepository<User, Long> {
+    
+    Optional<User> findByUsername(String username);
+    
+    Optional<User> findByEmail(String email);
+    
+    boolean existsByUsername(String username);
+    
+    boolean existsByEmail(String email);
 }
